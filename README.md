@@ -1,35 +1,35 @@
 # Windows 11 Classic Context Menu Switcher
 
-Skrip batch (`.bat`) ringan untuk langsung menampilkan menu klik kanan klasik bergaya **Windows 10** di **Windows 11** tanpa perlu menekan *Show more options* (`Shift + F10`), lengkap dengan opsi untuk mengembalikannya ke tampilan bawaan Windows 11.
+Lightweight batch scripts (`.bat`) to restore the classic **Windows 10** right-click context menu directly in **Windows 11** without clicking *Show more options* (`Shift + F10`), along with an option to revert back to the default Windows 11 menu.
 
-## Daftar File
+## Files Included
 
-| Nama File | Fungsi |
+| File Name | Description |
 | :--- | :--- |
-| `Enable_Classic_Menu.bat` | Mengaktifkan menu klik kanan klasik (Windows 10) secara permanen. |
-| `Restore_Win11_Menu.bat` | Mengembalikan tampilan menu klik kanan ke bawaan Windows 11. |
+| `Enable_Classic_Menu.bat` | Permanently enables the classic Windows 10 right-click context menu. |
+| `Restore_Win11_Menu.bat` | Restores the default Windows 11 modern context menu. |
 
-## Cara Menggunakan
+## How to Use
 
-1. **Unduh atau Clone** repositori ini ke komputer kamu:
+1. **Download or Clone** this repository to your computer:
    ```bash
    git clone https://github.com
    ```
-   *(Atau klik **Code > Download ZIP** lalu ekstrak filenya).*
-2. Klik ganda (*double-click*) pada **`Enable_Classic_Menu.bat`**.
-3. Layar dan *taskbar* akan berkedip sesaat karena proses **Windows Explorer** dimulai ulang otomatis untuk menerapkan perubahan.
-4. Selesai. Tekan tombol apa saja untuk menutup jendela Command Prompt.
+   *(Or click **Code > Download ZIP** and extract the files).*
+2. Double-click **`Enable_Classic_Menu.bat`** to run it.
+3. Your screen and taskbar will briefly flicker as **Windows Explorer** automatically restarts to apply the changes.
+4. Done! Press any key to close the Command Prompt window.
 
-> **Catatan:** Untuk kembali ke menu modern Windows 11, cukup jalankan **`Restore_Win11_Menu.bat`** dengan cara yang sama.
+> **Note:** To revert to the default Windows 11 context menu at any time, simply run **`Restore_Win11_Menu.bat`** in the same way.
 
-## Cara Kerja Teknis
+## How It Works
 
-Skrip ini memodifikasi kunci registry pada profil pengguna aktif (`HKEY_CURRENT_USER`), sehingga **tidak memerlukan hak akses Administrator** dan aman untuk sistem:
+These scripts modify the registry under the current user profile (`HKEY_CURRENT_USER`), meaning **no Administrator privileges are required** and system-wide files remain untouched:
 
-- **Aktivasi Menu Klasik:** Menambahkan entri kosong pada CLSID `{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32` untuk memaksa Windows memuat *context menu handler* klasik.
-- **Restorasi Menu Windows 11:** Menghapus kunci CLSID tersebut agar Windows kembali menggunakan antarmuka XAML modern bawaannya.
-- **Auto-Refresh:** Menjalankan `taskkill /f /im explorer.exe` dan `start explorer.exe` agar perubahan langsung aktif tanpa perlu *restart* PC.
+- **Enable Classic Menu:** Creates an empty entry under CLSID `{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32` to force Windows to load the legacy context menu handler.
+- **Restore Windows 11 Menu:** Deletes the CLSID key so Windows falls back to its default modern XAML context menu.
+- **Auto-Refresh:** Executes `taskkill /f /im explorer.exe` followed by `start explorer.exe` so changes take effect immediately without rebooting.
 
-## Kompatibilitas
+## Compatibility
 
-- Windows 11 (Semua versi: 21H2, 22H2, 23H2, 24H2, dan terbaru)
+- Windows 11 (All versions: 21H2, 22H2, 23H2, 24H2, and newer)
